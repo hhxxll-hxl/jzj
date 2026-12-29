@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wxdb"
+version = "0.1.0"
+description = "微信 4.x（Windows）本地数据库解密库：SQLCipher 4 页解密、WAL 合并、密钥管理、只读查询"
+requires-python = ">=3.9"
+dependencies = ["cryptography>=41"]
+
+[project.optional-dependencies]
+zstd = ["zstandard>=0.22"]
+
+[project.scripts]
+wxdb = "wxdb.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wxdb*"]
